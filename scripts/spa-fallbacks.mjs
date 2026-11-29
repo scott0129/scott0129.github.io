@@ -4,7 +4,7 @@
 // (Deeper client-side routes like /cougher/profile still use 404.html.)
 import { copyFileSync, mkdirSync } from 'node:fs';
 
-const routes = ['chess', 'cougher', 'projects', 'blog'];
+const routes = ['chess', 'sky', 'cougher', 'projects', 'blog'];
 for (const route of routes) {
   mkdirSync(`dist/${route}`, { recursive: true });
   copyFileSync('dist/index.html', `dist/${route}/index.html`);

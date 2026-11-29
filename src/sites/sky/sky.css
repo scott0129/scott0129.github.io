@@ -1,0 +1,310 @@
+/* /sky page. Colours, fonts and the nav/paper look come from the homepage's
+   paper.css + solarized palette; this file only adds the sky-specific bits.
+   Everything is prefixed .sky- so nothing here leaks into other pages. */
+
+.sky-page {
+  max-width: 1000px;
+}
+
+.sky-head {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.sky-head p {
+  max-width: 640px;
+  margin: 0.25rem auto 0;
+}
+
+.sky-card {
+  background: #fdf6e3;
+  border: 2px solid #586e75;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.sky-card h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.6rem;
+}
+.sky-card h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.3rem;
+}
+.sky-empty {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.sky-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+.sky-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  min-width: 140px;
+}
+.sky-row label.grow {
+  flex: 1 1 240px;
+}
+.sky-row input,
+.sky-row select {
+  background: #fff;
+  color: #586e75;
+  padding: 0.35rem 0.5rem;
+  width: 100%;
+}
+.sky-row button {
+  margin: 0;
+}
+.sky-status {
+  margin: 0;
+  color: #cb4b16;
+}
+.sky-places {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.sky-places li::before {
+  content: none;
+}
+.sky-places button {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: #268bd2;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  box-shadow: none;
+}
+.sky-places button span {
+  color: #93a1a1;
+}
+
+.sky-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.sky-fact {
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid #93a1a1;
+  padding-left: 8px;
+}
+.sky-fact span {
+  font-size: 0.85rem;
+  color: #839496;
+}
+.sky-fact strong {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.sky-note {
+  font-size: 0.9rem;
+  color: #657b83;
+  margin: 0.5rem 0;
+}
+.sky-big {
+  font-size: 2rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-dome-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.sky-dome {
+  flex: 0 1 380px;
+  width: 100%;
+  max-width: 420px;
+}
+.sky-dome-side {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.sky-dome-side input[type='range'] {
+  width: 100%;
+}
+.sky-dome-label,
+.sky-dome-star,
+.sky-dome-look,
+.sky-dome-compass {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  pointer-events: none;
+}
+.sky-dome-label {
+  fill: #fdf6e3;
+  font-size: 11px;
+  font-weight: 600;
+}
+.sky-dome-star {
+  fill: #93a1a1;
+  font-size: 9px;
+}
+.sky-dome-look {
+  fill: #fdf6e3;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.sky-dome-compass {
+  fill: #073642;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sky-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.sky-list li::before {
+  content: none;
+}
+.sky-list i,
+.sky-readout i,
+.sky-table td i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+.sky-readout i.dash {
+  border-radius: 0;
+  height: 0;
+  width: 14px;
+  border-top: 2px dashed;
+  vertical-align: middle;
+}
+
+.sky-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.sky-axis {
+  fill: #839496;
+  font-size: 11px;
+}
+.sky-axis.small {
+  font-size: 9px;
+}
+.sky-label {
+  fill: #073642;
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #fdf6e3;
+  stroke-width: 3px;
+}
+.sky-bar:hover rect:first-child {
+  opacity: 0.75;
+}
+.sky-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 12px;
+  min-height: 1.5em;
+}
+
+.sky-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.sky-cds img {
+  max-width: none;
+  border: none;
+}
+
+.sky-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.sky-table th,
+.sky-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e4dcc4;
+  vertical-align: top;
+}
+.sky-table tr.active td {
+  background: #eee8d5;
+}
+.sky-table .badge {
+  margin-left: 6px;
+  font-size: 0.7rem;
+}
+.sky-table button {
+  margin: 0;
+  white-space: nowrap;
+}
+.sky-notes {
+  font-size: 0.85rem;
+  color: #657b83;
+  min-width: 200px;
+}
+.sky-sub {
+  font-size: 0.85rem;
+  color: #839496;
+}
+.sky-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.sky-fig {
+  margin: 8px 0;
+}
+.sky-fig img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e4dcc4;
+}
+.sky-fig figcaption {
+  font-size: 0.85rem;
+  color: #839496;
+}
+.sky-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px 16px;
+}
+
+.sky-credits {
+  font-size: 0.8rem;
+  color: #839496;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .sky-head h1 {
+    font-size: 2.4rem;
+  }
+  .sky-page.container {
+    padding: 12px;
+  }
+  .sky-card {
+    padding: 10px;
+  }
+  .sky-figs {
+    grid-template-columns: 1fr;
+  }
+}
