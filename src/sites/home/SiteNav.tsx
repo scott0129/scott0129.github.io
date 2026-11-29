@@ -5,7 +5,7 @@ import './site.css';
 
 const FONTS_URL = 'https://fonts.googleapis.com/css?family=Neucha|Patrick+Hand+SC';
 
-// The scott.kim header bar. The homepage and /chess share this look (paper.css
+// The scott.kim header bar. The homepage, /chess and /sky share this look (paper.css
 // + solarized colours); /cougher has its own styles and is reached with a plain
 // link, i.e. a full page load.
 export default function SiteNav() {
@@ -40,6 +40,7 @@ export default function SiteNav() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/projects">Projects</Link></li>
             <li><Link to="/chess">Chess</Link></li>
+            <li><Link to="/sky">Sky</Link></li>
             <li><Link to="/blog">Blog</Link></li>
             <li><a href="https://github.com/scott0129">GitHub</a></li>
           </ul>

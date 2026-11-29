@@ -6,6 +6,7 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 //   /         personal homepage (+ /projects, /blog)
 //   /cougher  the cougher app
 //   /chess    play against the Patricia engine
+//   /sky      Meteor Shower Helper
 // Each section is a lazy chunk, and the sections link to each other with
 // plain <a href> (full page load), so their stylesheets never mix.
 const router = createBrowserRouter([
@@ -26,6 +27,10 @@ const router = createBrowserRouter([
   {
     path: '/chess',
     lazy: async () => ({ Component: (await import('./sites/chess/ChessPage.tsx')).default }),
+  },
+  {
+    path: '/sky',
+    lazy: async () => ({ Component: (await import('./sites/sky/SkyPage.tsx')).default }),
   },
   {
     path: '/',
