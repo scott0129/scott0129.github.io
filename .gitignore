@@ -24,3 +24,4 @@ sec-README.md
 *.sln
 *.sw?
 
+public/sky-data/

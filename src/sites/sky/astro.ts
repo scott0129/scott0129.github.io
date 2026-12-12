@@ -18,7 +18,12 @@ export function solarLongitude(date: Date): number {
 
 /** When the Sun next reaches a J2000 solar longitude after `start`. */
 export function dateOfSolarLongitude(sol: number, start: Date): Date | null {
-  const t = SearchSunLongitude((sol + precessionDeg(start) + 360) % 360, start, 370);
+  const target = (sol + precessionDeg(start) + 360) % 360;
+  // SearchSunLongitude can skip a target only a few degrees ahead of its start
+  // and return the following year's, so start it a week before a rough estimate.
+  const ahead = (((target - SunPosition(start).elon) % 360) + 360) % 360;
+  const estimate = start.getTime() + (ahead / 0.98565) * 86400_000;
+  const t = SearchSunLongitude(target, new Date(estimate - 7 * 86400_000), 14);
   return t ? t.date : null;
 }
 
