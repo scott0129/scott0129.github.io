@@ -16,6 +16,7 @@ import {
   solarLongitude,
 } from './astro';
 import { CloudChart, NightChart, SkyDome } from './charts';
+import Glance from './Glance';
 import { showerColor, timeFormatter } from './format';
 import { DARK_SITES, cdsChartUrl, cdsImageUrl, distanceKm, type DarkSite } from './darkSites';
 import { fetchClouds, fetchDrives, searchPlaces, type CloudForecast, type Drive, type Place } from './remote';
@@ -53,6 +54,28 @@ const isoOf = (d: Date) =>
 
 const parseNum = (s: string | null) => (s == null || s.trim() === '' ? NaN : Number(s));
 
+/** Hourly cloud forecast for the location, shared by the glance cards and the planner. */
+function useClouds(lat: number, lon: number, enabled: boolean) {
+  const [clouds, setClouds] = useState<CloudForecast | null>(null);
+  const [cloudError, setCloudError] = useState(false);
+  useEffect(() => {
+    setClouds(null);
+    setCloudError(false);
+    if (!enabled) return;
+    const ac = new AbortController();
+    fetchClouds(lat, lon, ac.signal)
+      .then(setClouds)
+      .catch((e) => {
+        if (!ac.signal.aborted) {
+          console.warn(e);
+          setCloudError(true);
+        }
+      });
+    return () => ac.abort();
+  }, [lat, lon, enabled]);
+  return { clouds, cloudError };
+}
+
 export default function SkyPage() {
   useEffect(() => {
     document.title = 'Meteor Shower Helper · Scott.Kim';
@@ -67,6 +90,8 @@ export default function SkyPage() {
   const hasLoc = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
   const date = params.get('date') ?? tonightIso();
   const bortle = Math.min(9, Math.max(1, Number(params.get('bortle')) || stored?.bortle || 4));
+
+  const { clouds, cloudError } = useClouds(lat, lon, hasLoc);
 
   const update = (next: Record<string, string | number | null>) => {
     const p = new URLSearchParams(params);
@@ -94,10 +119,27 @@ export default function SkyPage() {
         <header className="sky-head">
           <h1 className="margin-none">Meteor Shower Helper</h1>
           <p>
-            Where and when to look for meteors from your spot, with the cloud forecast, live shower data from the
-            Global Meteor Network, and the darkest skies within driving distance.
+            How good the sky is right now, where the nearest dark sky is, and what's coming up: meteor showers,
+            eclipses, comets and ISS transits of the Moon. Below that, a planner for any night.
           </p>
         </header>
+        {hasLoc && (
+          <>
+            <p className="sky-here">
+              For {lat.toFixed(3)}, {lon.toFixed(3)} right now ·{' '}
+              <a href="#sky-location">change location</a>
+            </p>
+            <Glance
+              key={`g${lat},${lon}`}
+              lat={lat}
+              lon={lon}
+              bortle={bortle}
+              clouds={clouds}
+              onPlan={(a, b) => update({ lat: a.toFixed(4), lon: b.toFixed(4) })}
+            />
+            <h2 className="sky-section">Plan a night</h2>
+          </>
+        )}
         <LocationForm
           lat={hasLoc ? lat : undefined}
           lon={hasLoc ? lon : undefined}
@@ -106,7 +148,16 @@ export default function SkyPage() {
           onChange={update}
         />
         {hasLoc ? (
-          <Results key={`${lat},${lon}`} lat={lat} lon={lon} date={date} bortle={bortle} onChange={update} />
+          <Results
+            key={`${lat},${lon}`}
+            lat={lat}
+            lon={lon}
+            date={date}
+            bortle={bortle}
+            clouds={clouds}
+            cloudError={cloudError}
+            onChange={update}
+          />
         ) : (
           <div className="sky-card sky-empty">
             Enter a latitude and longitude, search for a place, or use your current location to get started.
@@ -183,7 +234,7 @@ function LocationForm({ lat, lon, date, bortle, onChange }: FormProps) {
   };
 
   return (
-    <section className="sky-card sky-form">
+    <section className="sky-card sky-form" id="sky-location">
       <form onSubmit={submit} className="sky-row">
         <label>
           Latitude
@@ -261,30 +312,17 @@ interface ResultsProps {
   lon: number;
   date: string;
   bortle: number;
+  clouds: CloudForecast | null;
+  cloudError: boolean;
   onChange: (next: Record<string, string | number | null>) => void;
 }
 
-function Results({ lat, lon, date, bortle, onChange }: ResultsProps) {
+function Results({ lat, lon, date, bortle, clouds, cloudError, onChange }: ResultsProps) {
   const obs = useMemo(() => new Observer(lat, lon, 0), [lat, lon]);
   const night = useMemo(() => nightWindow(obs, date), [obs, date]);
   const showers = useMemo(() => showersForNight(night), [night]);
   const samples = useMemo(() => sampleNight(obs, night, BORTLE_LM[bortle], showers), [obs, night, bortle, showers]);
 
-  const [clouds, setClouds] = useState<CloudForecast | null>(null);
-  const [cloudError, setCloudError] = useState(false);
-  useEffect(() => {
-    const ac = new AbortController();
-    setCloudError(false);
-    fetchClouds(lat, lon, ac.signal)
-      .then(setClouds)
-      .catch((e) => {
-        if (!ac.signal.aborted) {
-          console.warn(e);
-          setCloudError(true);
-        }
-      });
-    return () => ac.abort();
-  }, [lat, lon]);
   const tz = clouds?.timezone;
   const fmt = timeFormatter(tz);
 

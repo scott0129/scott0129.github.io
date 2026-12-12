@@ -4,6 +4,9 @@ name: Deploy to VPS
 on:
   push:
     branches: ['master']
+  # Daily rebuild so /sky's comet and ISS data (fetched at build time) stay fresh.
+  schedule:
+    - cron: '23 9 * * *'
   workflow_dispatch:
 
 permissions:

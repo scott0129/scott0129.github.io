@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/spa-fallbacks.mjs",
+    "build": "node scripts/fetch-sky-data.mjs && tsc && vite build && node scripts/spa-fallbacks.mjs",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
@@ -18,7 +18,8 @@
     "react-audio-voice-recorder": "^2.2.0",
     "react-chessboard": "^4.7.2",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.23.0"
+    "react-router-dom": "^6.23.0",
+    "satellite.js": "5.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",

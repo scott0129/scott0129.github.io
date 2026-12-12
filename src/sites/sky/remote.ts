@@ -75,3 +75,50 @@ export async function fetchDrives(
   const distances: (number | null)[] = j.distances[0].slice(1);
   return durations.map((d, i) => (d == null || distances[i] == null ? null : { km: distances[i]! / 1000, minutes: d / 60 }));
 }
+
+export interface RoadPoint {
+  /** Where the nearest road is, and how far the point was from it. */
+  lat: number;
+  lon: number;
+  snapKm: number;
+  drive: Drive | null;
+}
+
+/**
+ * For each target, the nearest drivable road and the drive there from `from`
+ * (OSRM table service). Used to throw out dark spots in the sea or wilderness.
+ */
+export async function fetchRoadAccess(
+  from: { lat: number; lon: number },
+  to: { lat: number; lon: number }[],
+  signal: AbortSignal,
+): Promise<RoadPoint[]> {
+  const coords = [from, ...to].map((p) => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
+  const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`OSRM: HTTP ${res.status}`);
+  const j = await res.json();
+  if (j.code !== 'Ok') throw new Error(`OSRM: ${j.code}`);
+  return (j.destinations as { location: [number, number]; distance: number }[]).slice(1).map((d, i) => {
+    const dur = j.durations[0][i + 1];
+    const dist = j.distances?.[0]?.[i + 1];
+    return {
+      lon: d.location[0],
+      lat: d.location[1],
+      snapKm: d.distance / 1000,
+      drive: dur == null || dist == null ? null : { km: dist / 1000, minutes: dur / 60 },
+    };
+  });
+}
+
+/** Hourly cloud cover at several points in one Open-Meteo request. */
+export async function fetchCloudsAt(points: { lat: number; lon: number }[], signal: AbortSignal): Promise<{ times: Date[]; total: number[] }[]> {
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${points.map((p) => p.lat.toFixed(3)).join(',')}` +
+    `&longitude=${points.map((p) => p.lon.toFixed(3)).join(',')}&hourly=cloud_cover&forecast_days=2&timeformat=unixtime`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`Open-Meteo: HTTP ${res.status}`);
+  const j = await res.json();
+  const list = Array.isArray(j) ? j : [j];
+  return list.map((x: any) => ({ times: (x.hourly.time as number[]).map((s) => new Date(s * 1000)), total: x.hourly.cloud_cover }));
+}
