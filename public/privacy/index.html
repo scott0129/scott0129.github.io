@@ -44,7 +44,7 @@ h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
 <li><b>Hetzner</b> hosts my servers, in the EU.</li>
 <li><b>Cloudflare</b> provides DNS (it translates the website names into server addresses). It doesn't see your traffic.</li>
 </ul>
-<p>Working out which provider an IP belongs to, and whether it's an iCloud Private Relay address, is done with lists stored on my server. Your IP isn't sent to any outside service to do it.</p>
+<p>Working out which provider an IP belongs to, and whether it's an iCloud Private Relay address, is done with lists stored on my server. Your IP isn't sent to any outside service to do it, with one exception: for AT&amp;T addresses, my server looks up the address's public reverse-DNS name, which is how AT&amp;T home internet and AT&amp;T cellular connections can be told apart. That lookup goes through the normal internet DNS system, which may include AT&amp;T's own name servers.</p>
 
 <h2>Your choices</h2>
 <p>You can ask me at any time to remove your email address, your approved networks, your account and your history, and I'll delete them. You can also remove this app's access in your <a href="https://myaccount.google.com/connections">Google account settings</a>.</p>
