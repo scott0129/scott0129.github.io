@@ -19,10 +19,10 @@ h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
 
 <h2>What I collect</h2>
 <ul>
-<li><b>Your Google account email address.</b> When you choose "Sign in with Google", Google tells me your email address and that it's verified. That's all I ask Google for (the <code>openid</code> and <code>email</code> scopes). I don't receive your name, contacts, files, or anything else, and I don't keep the sign-in tokens Google issues; they're used once and thrown away.</li>
-<li><b>Your IP address and network.</b> When you sign in, I record your IP address, the name of the internet provider it belongs to (for example "Comcast" or "T-Mobile"), and when you signed in. That's what lets your home network, including your TV, in.</li>
-<li><b>Server logs.</b> Like most websites, my servers log each request: IP address, time, the page requested and your browser or app's name. I use these to see who was blocked, to notice when an approval was last used, and to automatically block abuse such as repeated failed logins.</li>
-<li><b>Jellyfin and request accounts.</b> The first time you sign in, I create a Jellyfin account for you, named after your email address, and the request site creates a matching account. The account's password is random and isn't kept anywhere; you never need it, because signing in with Google logs you in. Jellyfin and the request site store that account, the devices you've signed in on (for example "Safari" or your TV, which signs in with a short code you type on your phone), what you've watched and where you left off, and what you've requested. That's what makes "continue watching" and requests work.</li>
+<li><b>Your email address</b>, from "Sign in with Google". Nothing else from your Google account.</li>
+<li><b>Your IP address and internet provider</b>, so your home network (and your TV) can be let in.</li>
+<li><b>Server logs</b>: IP address, time, page requested and browser or app name, used to keep the service working and block abuse.</li>
+<li><b>Your account</b>: created the first time you sign in, named after your email. It keeps what you've watched, where you left off, the devices you've signed in on, and what you've requested.</li>
 </ul>
 
 <h2>How I use it</h2>
@@ -44,7 +44,7 @@ h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
 <li><b>Hetzner</b> hosts my servers, in the EU.</li>
 <li><b>Cloudflare</b> provides DNS (it translates the website names into server addresses). It doesn't see your traffic.</li>
 </ul>
-<p>Working out which provider an IP belongs to, and whether it's an iCloud Private Relay address, is done with lists stored on my server. Your IP isn't sent to any outside service to do it, with one exception: for AT&amp;T addresses, my server looks up the address's public reverse-DNS name, which is how AT&amp;T home internet and AT&amp;T cellular connections can be told apart. That lookup goes through the normal internet DNS system, which may include AT&amp;T's own name servers.</p>
+
 
 <h2>Your choices</h2>
 <p>You can ask me at any time to remove your email address, your approved networks, your account and your history, and I'll delete them. You can also remove this app's access in your <a href="https://myaccount.google.com/connections">Google account settings</a>.</p>
